@@ -13,57 +13,56 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import jakarta.servlet.http.HttpSession;
 
-/**
- * Servlet implementation class LoginServlet
- */
 @WebServlet("/LoginServlet")
 public class LoginServlet extends HttpServlet {
-	private static final long serialVersionUID = 1L;
-	
-	protected void doGet(HttpServletRequest request, HttpServletResponse response)
-	        throws ServletException, IOException {
+    private static final long serialVersionUID = 1L;
 
-	    request.getRequestDispatcher("login.jsp").forward(request, response);
-	}
-       
-	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		String email = request.getParameter("email");
-		String password = request.getParameter("password");
-		
-		try {
-		    Class.forName("org.postgresql.Driver");
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
 
-		    String url = "jdbc:postgresql://localhost:5432/studentdb";
+        request.getRequestDispatcher("login.jsp").forward(request, response);
+    }
 
-		    try (Connection con = DriverManager.getConnection(
-		            url, "postgres", "Mahi@1705")) {
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
 
-		        String sql = "SELECT * FROM users WHERE email = ? AND password = ?";
+        String email = request.getParameter("email");
+        String password = request.getParameter("password");
 
-		        try (PreparedStatement ps = con.prepareStatement(sql)) {
+        try {
+            Class.forName("org.postgresql.Driver");
 
-		            ps.setString(1, email);
-		            ps.setString(2, password);
+            String url = "jdbc:postgresql://localhost:5432/studentdb";
 
-		            try (ResultSet rs = ps.executeQuery()) {
+            try (Connection con = DriverManager.getConnection(
+                    url, "postgres", "Mahi@1705")) {
 
-		                if (rs.next()) {
-		                    HttpSession session = request.getSession();
-		                    session.setAttribute("user", rs.getString("name"));
-		                    session.setAttribute("userId", rs.getInt("id"));
-		                    response.sendRedirect("welcome.jsp");
+                String sql = "SELECT * FROM users WHERE email = ? AND password = ?";
 
-		                } else {
-		                    response.sendRedirect("login.jsp?error=1");
-		                }
-		            }
-		        }
-		    }
+                try (PreparedStatement ps = con.prepareStatement(sql)) {
 
-		} catch (Exception e) {
-		    e.printStackTrace();
-		    response.getWriter().println("Login failed!");
-		}
-	}
+                    ps.setString(1, email);
+                    ps.setString(2, password);
 
+                    try (ResultSet rs = ps.executeQuery()) {
+
+                        if (rs.next()) {
+                            HttpSession session = request.getSession();
+                            session.setAttribute("user", rs.getString("name"));
+                            session.setAttribute("userId", rs.getInt("id"));
+
+                            response.sendRedirect("welcome.jsp");
+
+                        } else {
+                            response.sendRedirect("login.jsp?error=1");
+                        }
+                    }
+                }
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            response.getWriter().println("Login failed!");
+        }
+    }
 }
