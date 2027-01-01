@@ -52,5 +52,22 @@ WebApplicationPractice/
 │   └── WEB-INF/
 │
 └── README.md
+
+## Screenshots
+
+### 1. User Registration
+![Registration](screenshots/register.png)
+
+### 2. User Login
+![Login](screenshots/login.png)
+
+### 3. Invalid Password
+![Invalid Password](screenshots/invalidpassword.png)
+
+### 4. Validation Error
+![Validation Error](screenshots/notmatch.png)
+
+### 5. Welcome Page
+![Welcome Page](screenshots/welcome.png)
 ```
 
