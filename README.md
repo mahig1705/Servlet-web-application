@@ -36,13 +36,9 @@ WebApplicationPractice/
 │   └── main/
 │       └── java/
 │           ├── basics/
-│           │   ├── RegisterServlet.java
-│           │   ├── LoginServlet.java
-│           │   └── LogoutServlet.java
-│           │
-│           └── utils/
-│               ├── DataStore.java
-│               └── Person.java
+│               ├── RegisterServlet.java
+│               ├── LoginServlet.java
+│               └── LogoutServlet.java
 │
 ├── WebContent/
 │   ├── register.jsp
