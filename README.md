@@ -55,19 +55,19 @@ WebApplicationPractice/
 
 ## Screenshots
 
-### 1. User Registration
-![Registration](screenshots/register.png)
+### 1. Registration Page
+![Registration](WebApplicationPractice/screenshots/register.png)
 
-### 2. User Login
-![Login](screenshots/login.png)
+### 2. Login Page
+![Login](WebApplicationPractice/screenshots/login.png)
 
 ### 3. Invalid Password
-![Invalid Password](screenshots/invalidpassword.png)
+![Invalid Password](WebApplicationPractice/screenshots/invalidpassword.png)
 
 ### 4. Validation Error
-![Validation Error](screenshots/notmatch.png)
+![Validation Error](WebApplicationPractice/screenshots/notmatch.png)
 
 ### 5. Welcome Page
-![Welcome Page](screenshots/welcome.png)
+![Welcome](WebApplicationPractice/screenshots/welcome.png)
 ```
 
