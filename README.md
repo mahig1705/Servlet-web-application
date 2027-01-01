@@ -52,7 +52,7 @@ WebApplicationPractice/
 │   └── WEB-INF/
 │
 └── README.md
-
+```
 ## Screenshots
 
 ### 1. Registration Page
@@ -69,5 +69,4 @@ WebApplicationPractice/
 
 ### 5. Welcome Page
 ![Welcome](WebApplicationPractice/screenshots/welcome.png)
-```
 
