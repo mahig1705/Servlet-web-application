@@ -35,7 +35,7 @@ public class LoginServlet extends HttpServlet {
             String url = "jdbc:postgresql://localhost:5432/studentdb";
 
             try (Connection con = DriverManager.getConnection(
-                    url, "postgres", "Mahi@1705")) {
+                    url, "postgres", "YOUR_DB_PASSWORD")) {
 
                 String sql = "SELECT * FROM users WHERE email = ? AND password = ?";
 
